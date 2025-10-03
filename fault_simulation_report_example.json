@@ -1,0 +1,180 @@
+{
+  "/users" : {
+    "name" : {
+      "missing_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "id" : {
+      "missing_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "email" : {
+      "missing_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : true,
+        "error" : "check email field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testPostUsers",
+        "caught" : false,
+        "error" : null
+      } ]
+    }
+  },
+  "/payments" : {
+    "paymentId" : {
+      "missing_field" : [ {
+        "test" : "testCreatePayment",
+        "caught" : true,
+        "error" : "check paymentId field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testCreatePayment",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "status" : {
+      "missing_field" : [ {
+        "test" : "testCreatePayment",
+        "caught" : true,
+        "error" : "check status field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testCreatePayment",
+        "caught" : true,
+        "error" : "check status field ==> expected: <true> but was: <false>"
+      } ]
+    }
+  },
+  "/users/1" : {
+    "name" : {
+      "missing_field" : [ {
+        "test" : "testGetUser",
+        "caught" : true,
+        "error" : "check name field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testGetUser",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "id" : {
+      "missing_field" : [ {
+        "test" : "testGetUser",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testGetUser",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "email" : {
+      "missing_field" : [ {
+        "test" : "testGetUser",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testGetUser",
+        "caught" : false,
+        "error" : null
+      } ]
+    }
+  },
+  "/payments/payment-123" : {
+    "amount" : {
+      "missing_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : true,
+        "error" : "check amount field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "orderId" : {
+      "missing_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "paymentId" : {
+      "missing_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : true,
+        "error" : "check paymentId field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : true,
+        "error" : "check paymentId field ==> expected: <true> but was: <false>"
+      } ]
+    },
+    "currency" : {
+      "missing_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : false,
+        "error" : null
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : false,
+        "error" : null
+      } ]
+    },
+    "status" : {
+      "missing_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : true,
+        "error" : "check status field ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPayment",
+        "caught" : true,
+        "error" : "check status field ==> expected: <true> but was: <false>"
+      } ]
+    }
+  },
+  "/payments/nonexistent-payment" : {
+    "error" : {
+      "missing_field" : [ {
+        "test" : "testGetPaymentNotFound",
+        "caught" : true,
+        "error" : "check error message ==> expected: <true> but was: <false>"
+      } ],
+      "null_field" : [ {
+        "test" : "testGetPaymentNotFound",
+        "caught" : true,
+        "error" : "check error message ==> expected: <true> but was: <false>"
+      } ]
+    }
+  }
+}

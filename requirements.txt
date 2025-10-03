@@ -1,0 +1,5 @@
+pytest==7.4.4
+requests==2.31.0
+wiremock==2.6.1
+jsonpath-ng==1.6.1
+responses==0.24.1
