@@ -1,0 +1,26 @@
+name: Mock API - Payments (Python adapter)
+description: >
+  Invariants for the pytest adapter's payment suite against local WireMock. Scoped to
+  POST /api/v1/payments only: GET /api/v1/payments/{id} is intentionally omitted because the
+  pay_… id has an underscore and does not normalize to {id} (documented gotcha), so it would
+  never match.
+
+invariants:
+  /api/v1/payments:
+    POST:
+      invariants:
+        - name: payment_valid_status
+          field: status
+          in: [pending, succeeded, failed]
+
+        - name: payment_positive_amount
+          field: amount
+          greater_than: 0
+
+        - name: payment_valid_currency
+          field: currency
+          in: [usd, eur, gbp]
+
+        - name: payment_id_present
+          field: id
+          is_not_empty: true

@@ -1,0 +1,22 @@
+name: Mock API - Orders (Python adapter)
+description: >
+  Invariants for the pytest adapter's order suite against local WireMock. Both endpoints have no
+  path parameter, so they normalize cleanly and match by endpoint+method.
+
+invariants:
+  /api/v1/orders:
+    POST:
+      invariants:
+        - name: order_valid_status
+          field: status
+          in: [pending, processing, completed, cancelled]
+
+        - name: order_positive_total
+          field: totals.total
+          greater_than: 0
+
+    GET:
+      invariants:
+        - name: orders_positive_total
+          field: pagination.total
+          greater_than: 0

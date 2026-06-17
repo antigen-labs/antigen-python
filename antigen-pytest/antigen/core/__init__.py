@@ -1,0 +1,1 @@
+"""Core adapter modules: capture/replay context, the engine-backed simulator, and HTTP shims."""

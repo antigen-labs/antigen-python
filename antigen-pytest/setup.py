@@ -4,10 +4,10 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="metatest-python",
-    version="0.1.1",
-    author="Metatest",
-    description="Fault simulation library for API tests - Python mutation testing for REST APIs",
+    name="antigen",
+    version="1.0.0",
+    author="Antigen",
+    description="Antigen pytest adapter — thin glue over the language-neutral fault-simulation engine",
     long_description=long_description,
     long_description_content_type="text/markdown",
     packages=find_packages(),
@@ -24,25 +24,22 @@ setup(
         "Topic :: Software Development :: Testing",
     ],
     python_requires=">=3.8",
+    # The adapter is glue: it captures `requests` traffic and talks the engine protocol over
+    # http.client (stdlib). Mutation/scoring/report all live in the spawned engine jar, so there
+    # are no YAML/CLI runtime deps here.
     install_requires=[
         "requests>=2.25.0",
-        "pyyaml>=5.4.0",
-        "click>=8.0.0",
     ],
     extras_require={
         "dev": [
             "pytest>=6.0.0",
-            "pytest-mock>=3.6.0",
             "black>=21.0.0",
             "flake8>=3.8.0",
         ]
     },
     entry_points={
-        "console_scripts": [
-            "metatest=metatest.cli.main:main",
-        ],
         "pytest11": [
-            "metatest = metatest.pytest_plugin",
+            "antigen = antigen.pytest_plugin",
         ],
     },
 )
